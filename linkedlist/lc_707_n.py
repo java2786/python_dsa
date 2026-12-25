@@ -9,7 +9,12 @@ class MyLinkedlinkedList:
     size = 0
 
     def get(self, index: int) -> int:
-        pass
+        if(index<0 or index>=self.size):
+            return -1
+        current = self.linkedList
+        for i in range(index):
+            current = current.next
+        return current.val
 
     def addAtHead(self, val: int) -> None:
         self.size += 1
@@ -19,10 +24,31 @@ class MyLinkedlinkedList:
         self.linkedList = newNode
 
     def addAtTail(self, val: int) -> None:
-        print("Pass") 
+        self.size += 1
+        node = Node(val)
+        if(self.size ==0):
+            self.linkedList = node
+        else:
+            current = self.linkedList
+            while(current.next is not None):
+                current = current.next
+            current.next = node 
+
 
     def addAtIndex(self, index: int, val: int) -> None:
-        print("Pass") 
+        if(index==0):
+            self.addAtHead(val)
+            return
+        
+        self.size += 1
+        node = Node(val)
+        if(index>=0 and index<self.size):
+            current = self.linkedList
+            for i in range(index-1):
+                current = current.next
+
+            node.next = current.next
+            current.next = node
 
     def deleteAtIndex(self, index: int) -> None:
         print("Pass") 
@@ -56,6 +82,17 @@ obj.addAtHead(7)
 obj.display()
 obj.addAtHead(4)
 obj.display()
+print(f"val at -2: {obj.get(-2)}")
+print(f"val at 5: {obj.get(5)}")
+print(f"val at 1: {obj.get(1)}")
+print(f"val at 3: {obj.get(3)}")
+obj.addAtTail(8)
+obj.display()
+obj.addAtIndex(2, 9)
+obj.addAtIndex(9, 2)
+obj.addAtIndex(0, 2)
+obj.display()
+
 # param_1 = obj.get(0)
 # print(param_1)
 # obj.addAtTail(val)
